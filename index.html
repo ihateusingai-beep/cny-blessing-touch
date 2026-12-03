@@ -14,16 +14,19 @@ html,body{height:100%;height:100dvh;overflow:hidden;font-family:"PingFang HK","N
 body{display:flex;flex-direction:column}
 button{font-family:inherit;touch-action:manipulation}
 .app-shell{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:1100px;margin:0 auto}
-.topbar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.78);
+.app-shell.board-play{max-width:none}
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(255,255,255,.78);
   border-bottom:3px solid #f5b7b1;backdrop-filter:blur(6px)}
-.topbar img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff;border:2px solid #fadbd8}
+.topbar img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;border:2px solid #fadbd8}
 .topbar .t{flex:1;min-width:0}
-.topbar h1{font-size:clamp(1.15rem,2.6vw,1.55rem);font-weight:900;color:#b71c1c;letter-spacing:.03em;line-height:1.15}
-.topbar .sub{font-size:clamp(.9rem,2vw,1.05rem);font-weight:800;color:#a04040}
-.mute{width:52px;height:52px;border-radius:50%;border:3px solid #e57373;background:#fff;font-size:1.35rem;cursor:pointer;font-weight:900;color:#b71c1c;flex:0 0 auto}
+.topbar h1{font-size:clamp(1.05rem,2.4vw,1.45rem);font-weight:900;color:#b71c1c;letter-spacing:.03em;line-height:1.15}
+.topbar .sub{font-size:clamp(.85rem,1.9vw,1rem);font-weight:800;color:#a04040}
+.mute{width:48px;height:48px;border-radius:50%;border:3px solid #e57373;background:#fff;font-size:1.25rem;cursor:pointer;font-weight:900;color:#b71c1c;flex:0 0 auto}
 .main{flex:1;min-height:0;overflow:auto;padding:12px 14px 10px;display:flex;align-items:stretch;justify-content:center}
+.app-shell.board-play .main{padding:0;overflow:hidden}
 .screen{display:none;width:min(960px,100%);margin:auto}
 .screen.on{display:block}
+.screen.play-full.on{display:flex;flex-direction:column;width:100%;height:100%;max-width:none;margin:0}
 .card{background:#fff;border-radius:24px;padding:18px 16px 20px;border:4px solid #f5b7b1;
   box-shadow:0 12px 28px rgba(183,28,28,.12)}
 .card h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:900;text-align:center;color:#b71c1c;margin-bottom:10px}
@@ -73,6 +76,42 @@ button{font-family:inherit;touch-action:manipulation}
 .speak{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;min-width:140px;
   margin:8px auto 0;padding:10px 18px;border-radius:16px;border:4px solid #7E57C2;background:#EDE7F6;
   color:#4527A0;font-size:1.2rem;font-weight:900;cursor:pointer}
+
+
+/* floating arena (find/pick) */
+.play-wrap{display:flex;flex-direction:column;height:100%;min-height:0;width:100%;background:
+  radial-gradient(ellipse at 20% 20%,rgba(255,235,180,.55),transparent 50%),
+  radial-gradient(ellipse at 80% 70%,rgba(255,180,180,.35),transparent 45%),
+  linear-gradient(165deg,#fff5f5 0%,#ffe8d6 45%,#fff8e7 100%)}
+.play-top{flex:0 0 auto;padding:8px 10px 6px;background:rgba(255,255,255,.82);border-bottom:3px solid #f5b7b1}
+.play-top .hud{margin-bottom:6px}
+.play-prompt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.play-prompt .hero{flex:0 0 auto}
+.play-prompt .hero .pic{width:72px;height:72px;object-fit:cover;border-radius:14px;border:3px solid #ef9a9a;display:block}
+.play-prompt .hero .emo{font-size:2.6rem;line-height:1}
+.play-prompt .txt{flex:1;min-width:180px;text-align:center}
+.play-prompt .q{font-size:clamp(1.25rem,3.2vw,1.75rem);font-weight:900;color:#b71c1c}
+.play-prompt .subq{font-size:clamp(.95rem,2.2vw,1.15rem);font-weight:800;color:#8d4a4a}
+.play-prompt .speak{margin:0;min-height:48px;min-width:110px;font-size:1.05rem}
+#arena{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}
+.float-card{position:absolute;width:var(--fs,132px);height:var(--fs,132px);border-radius:22px;border:4px solid #ffcdd2;
+  background:#fff;box-shadow:0 10px 24px rgba(183,28,28,.18);cursor:pointer;padding:0;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;
+  transition:box-shadow .15s,border-color .15s,transform .12s;will-change:left,top}
+.float-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.float-card .lab{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:clamp(.95rem,2vw,1.15rem);
+  font-weight:900;text-align:center;padding:4px 2px;color:#8b1a1a;pointer-events:none}
+.float-card .badge{position:absolute;top:6px;left:6px;width:36px;height:36px;border-radius:50%;background:#c62828;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;box-shadow:0 2px 0 #8e0000;z-index:3;pointer-events:none}
+.float-card.ok-hit{border-color:#43A047;box-shadow:0 0 0 6px rgba(67,160,71,.35);transform:scale(1.08)}
+.float-card.bad-hit{border-color:#E53935;box-shadow:0 0 0 6px rgba(229,57,53,.3);animation:shake .35s ease}
+.float-card.pop-out{transform:scale(0);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+.play-bot{flex:0 0 auto;display:flex;justify-content:center;gap:10px;padding:8px;background:rgba(255,255,255,.75);border-top:2px solid #f5c6aa}
+.play-bot .btn{min-height:52px;min-width:120px;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){
+  .float-card{transition:none}
+  .float-card.bad-hit{animation:none}
+}
 
 /* options */
 .opts{display:grid;gap:12px}
@@ -186,9 +225,9 @@ button{font-family:inherit;touch-action:manipulation}
         <h2>揀程度</h2>
         <p class="hint" id="levelWho">同學 · 準備好未？</p>
         <div class="row-grid">
-          <button type="button" class="lv-btn l1" data-lv="1"><span class="ico">🟢</span><span class="tx"><div class="t1">初組</div><div class="t2">2 選 1 · 大圖清楚</div></span></button>
-          <button type="button" class="lv-btn l2" data-lv="2"><span class="ico">🟡</span><span class="tx"><div class="t1">中組</div><div class="t2">3 選 1</div></span></button>
-          <button type="button" class="lv-btn l3" data-lv="3"><span class="ico">🔴</span><span class="tx"><div class="t1">高組</div><div class="t2">4 選 1</div></span></button>
+          <button type="button" class="lv-btn l1" data-lv="1"><span class="ico">🟢</span><span class="tx"><div class="t1">初組</div><div class="t2">5 個飄浮 · 慢</div></span></button>
+          <button type="button" class="lv-btn l2" data-lv="2"><span class="ico">🟡</span><span class="tx"><div class="t1">中組</div><div class="t2">7 個飄浮 · 中</div></span></button>
+          <button type="button" class="lv-btn l3" data-lv="3"><span class="ico">🔴</span><span class="tx"><div class="t1">高組</div><div class="t2">9 個飄浮 · 快</div></span></button>
         </div>
         <div class="btn-row"><button type="button" class="btn secondary" id="btnBackHome">返回</button></div>
       </div>
@@ -200,8 +239,8 @@ button{font-family:inherit;touch-action:manipulation}
         <h2>選活動</h2>
         <p class="hint" id="hubWho">自由揀 · 唔使通關</p>
         <div class="row-grid">
-          <button type="button" class="hub-btn find" data-mode="find"><span class="ico">🏮</span><span class="tx"><div class="t1">搵 · 吉祥物</div><div class="t2">聽指示 · 點正確圖案</div></span></button>
-          <button type="button" class="hub-btn pick" data-mode="pick"><span class="ico">✨</span><span class="tx"><div class="t1">拾 · 福氣</div><div class="t2">點正面 · 唔好點唔開心</div></span></button>
+          <button type="button" class="hub-btn find" data-mode="find"><span class="ico">🏮</span><span class="tx"><div class="t1">搵 · 吉祥物</div><div class="t2">圖飄遊走 · 點正確</div></span></button>
+          <button type="button" class="hub-btn pick" data-mode="pick"><span class="ico">✨</span><span class="tx"><div class="t1">拾 · 福氣</div><div class="t2">正/錯一齊飄 · 只點正面</div></span></button>
           <button type="button" class="hub-btn act" data-mode="act"><span class="ico">❤️</span><span class="tx"><div class="t1">行 · 祝福行動</div><div class="t2">點卡 → 做動作（可手勢）</div></span></button>
         </div>
         <div class="btn-row">
@@ -211,23 +250,27 @@ button{font-family:inherit;touch-action:manipulation}
       </div>
     </section>
 
-    <!-- PLAY FIND/PICK -->
-    <section class="screen" id="s-play">
-      <div class="card">
-        <div class="hud">
-          <span class="pill" id="hudMode">搵</span>
-          <span class="pill" id="hudRound">1 / 5</span>
-          <span class="pill ok" id="hudOk">對 0</span>
-          <span class="pill bad" id="hudBad">錯 0</span>
+    <!-- PLAY FIND/PICK · floating arena -->
+    <section class="screen play-full" id="s-play">
+      <div class="play-wrap">
+        <div class="play-top">
+          <div class="hud">
+            <span class="pill" id="hudMode">搵</span>
+            <span class="pill" id="hudRound">1 / 5</span>
+            <span class="pill ok" id="hudOk">對 0</span>
+            <span class="pill bad" id="hudBad">錯 0</span>
+          </div>
+          <div class="play-prompt">
+            <div class="hero" id="promptEmo">🧧</div>
+            <div class="txt">
+              <div class="q" id="promptQ">請點福字</div>
+              <div class="subq" id="promptSub">圖喺大屏幕飄 · 用手指點</div>
+            </div>
+            <button type="button" class="speak" id="btnSpeakQ">🔊 再讀</button>
+          </div>
         </div>
-        <div class="prompt-box">
-          <div class="emo" id="promptEmo">🧧</div>
-          <div class="q" id="promptQ">請點福字</div>
-          <div class="subq" id="promptSub"></div>
-          <button type="button" class="speak" id="btnSpeakQ">🔊 再讀</button>
-        </div>
-        <div class="opts" id="optGrid"></div>
-        <div class="btn-row" style="margin-top:14px">
+        <div id="arena" aria-label="遊戲場"></div>
+        <div class="play-bot">
           <button type="button" class="btn secondary" id="btnPlayHub">返回中心</button>
         </div>
       </div>
@@ -284,7 +327,7 @@ button{font-family:inherit;touch-action:manipulation}
 
   <div class="footer">
     將軍澳培智學校 · © <span id="yr"></span> 電腦科<br>
-    <span class="mk">BUILD:cny-blessing-touch-v1.1-ghibli</span>
+    <span class="mk">BUILD:cny-blessing-touch-v1.2-float</span>
   </div>
 </div>
 <div id="cert-print-root" aria-hidden="true"></div>
@@ -335,17 +378,17 @@ button{font-family:inherit;touch-action:manipulation}
 
   const ROUNDS = 5;
   const LABELS = ['A', 'B', 'C', 'D'];
+  const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const S = {
     identity: IDENTITIES[5],
-    level: 1, // 1初2中3高 → nOpts 2/3/4
+    level: 1,
     mode: null,
     round: 0,
     correct: 0,
     wrong: 0,
     locked: false,
     target: null,
-    opts: [],
     sayText: '',
     completed: { find: false, pick: false, act: false },
     sound: true,
@@ -353,11 +396,31 @@ button{font-family:inherit;touch-action:manipulation}
   };
 
   const $ = function (id) { return document.getElementById(id); };
+  const shell = document.querySelector('.app-shell');
+
   function show(id) {
     document.querySelectorAll('.screen').forEach(function (el) { el.classList.remove('on'); });
     $(id).classList.add('on');
+    const board = (id === 's-play');
+    if (shell) shell.classList.toggle('board-play', board);
+    if (!board) stopArena();
   }
-  function nOpts() { return S.level === 1 ? 2 : S.level === 2 ? 3 : 4; }
+
+  function floatCount() { return S.level === 1 ? 5 : S.level === 2 ? 7 : 9; }
+  function cardSize() {
+    const arena = $('arena');
+    const short = Math.min(arena ? arena.clientWidth : 800, arena ? arena.clientHeight : 600);
+    const base = S.level === 1 ? 0.22 : S.level === 2 ? 0.18 : 0.15;
+    return Math.max(100, Math.min(168, Math.floor(short * base)));
+  }
+  function speedRange() {
+    // px per second
+    if (REDUCE) return [18, 32];
+    if (S.level === 1) return [40, 70];
+    if (S.level === 2) return [55, 95];
+    return [70, 120];
+  }
+
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -369,6 +432,9 @@ button{font-family:inherit;touch-action:manipulation}
   function pickN(pool, n, excludeId) {
     const src = shuffle(pool.filter(function (x) { return x.id !== excludeId; }));
     return src.slice(0, Math.max(0, n));
+  }
+  function isGoodId(id) {
+    return GOOD.some(function (g) { return g.id === id; });
   }
 
   /* ---- audio / TTS ---- */
@@ -448,6 +514,7 @@ button{font-family:inherit;touch-action:manipulation}
     show('s-level');
   }
   function goHub() {
+    stopArena();
     $('hubWho').textContent = whoText() + ' · 程度 ' + (S.level === 1 ? '初' : S.level === 2 ? '中' : '高') + ' · 自由揀';
     document.querySelectorAll('.hub-btn').forEach(function (btn) {
       const m = btn.getAttribute('data-mode');
@@ -464,6 +531,7 @@ button{font-family:inherit;touch-action:manipulation}
     S.wrong = 0;
     S.locked = false;
     if (mode === 'act') {
+      stopArena();
       nextAct();
       show('s-act');
     } else {
@@ -483,6 +551,7 @@ button{font-family:inherit;touch-action:manipulation}
     S.round += 1;
     S.locked = false;
     if (S.round > ROUNDS) {
+      stopArena();
       finishMode();
       return;
     }
@@ -501,96 +570,221 @@ button{font-family:inherit;touch-action:manipulation}
     }
   }
 
-  function buildFind() {
-    const target = GOOD[Math.floor(Math.random() * GOOD.length)];
-    S.target = target;
-    const need = nOpts() - 1;
-    const distractors = pickN(GOOD, need, target.id);
-    S.opts = shuffle([target].concat(distractors));
-    const q = '請點「' + target.lab + '」';
-    S.sayText = '請點' + target.say;
-    setHero('promptEmo', target, target.emoji);
-    $('promptQ').textContent = q;
-    $('promptSub').textContent = '用手指點大圖';
-    renderOpts(true);
-    if (S.autoTTS) setTimeout(function () { speak(S.sayText); }, 350);
+  /* ---- floating arena ---- */
+  let floats = [];
+  let raf = 0;
+  let lastTs = 0;
+  let arenaRunning = false;
+
+  function stopArena() {
+    arenaRunning = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    floats = [];
+    const arena = $('arena');
+    if (arena) arena.innerHTML = '';
   }
 
-  function buildPick() {
-    // 拾：點正面；場上必有 ≥1 BAD（明顯錯）
-    const goodCount = Math.max(1, nOpts() - 1);
-    const goods = shuffle(GOOD).slice(0, goodCount);
-    const bads = shuffle(BAD).slice(0, Math.max(1, nOpts() - goods.length));
-    let opts = goods.concat(bads);
-    while (opts.length < nOpts()) {
-      opts = opts.concat(pickN(GOOD, 1, opts[0] && opts[0].id));
+  function randSpeed() {
+    const r = speedRange();
+    const s = r[0] + Math.random() * (r[1] - r[0]);
+    const a = Math.random() * Math.PI * 2;
+    return { vx: Math.cos(a) * s, vy: Math.sin(a) * s };
+  }
+
+  function placeNonOverlap(sz, tries) {
+    const arena = $('arena');
+    const W = arena.clientWidth;
+    const H = arena.clientHeight;
+    const pad = 8;
+    for (let t = 0; t < (tries || 40); t++) {
+      const x = pad + Math.random() * Math.max(1, W - sz - pad * 2);
+      const y = pad + Math.random() * Math.max(1, H - sz - pad * 2);
+      let ok = true;
+      for (let i = 0; i < floats.length; i++) {
+        const f = floats[i];
+        const dx = f.x - x;
+        const dy = f.y - y;
+        if (dx * dx + dy * dy < (sz * 0.85) * (sz * 0.85)) { ok = false; break; }
+      }
+      if (ok) return { x: x, y: y };
     }
-    opts = shuffle(opts.slice(0, nOpts()));
-    // ensure at least one good
-    if (!opts.some(function (o) { return GOOD.some(function (g) { return g.id === o.id; }); })) {
-      opts[0] = GOOD[0];
-      opts = shuffle(opts);
-    }
-    S.target = { kind: 'any-good' };
-    S.opts = opts;
-    S.sayText = '請點開心同祝福嘅圖案';
-    setHero('promptEmo', null, '✨');
-    $('promptQ').textContent = '請點祝福／開心';
-    $('promptSub').textContent = '唔好點垃圾、哭臉、生氣';
-    renderOpts(false);
-    if (S.autoTTS) setTimeout(function () { speak(S.sayText); }, 350);
+    return { x: pad + Math.random() * Math.max(1, W - sz), y: pad + Math.random() * Math.max(1, H - sz) };
   }
 
-  function isGoodId(id) {
-    return GOOD.some(function (g) { return g.id === id; });
-  }
-
-  function renderOpts(exactTarget) {
-    const grid = $('optGrid');
-    grid.innerHTML = '';
-    const n = S.opts.length;
-    grid.className = 'opts ' + (n <= 2 ? 'cols2' : n === 3 ? 'cols3' : 'cols4');
-    S.opts.forEach(function (o, i) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'opt';
-      const visual = o.img
-        ? '<img class="pic" src="' + o.img + '" alt="' + o.lab + '">'
-        : '<span class="emo">' + o.emoji + '</span>';
-      b.innerHTML = '<span class="badge">' + LABELS[i] + '</span>' + visual + '<span class="lab">' + o.lab + '</span>';
-      b.onclick = function () { onPick(i, exactTarget); };
-      grid.appendChild(b);
+  function spawnFloats(items) {
+    stopArena();
+    const arena = $('arena');
+    if (!arena) return;
+    // wait layout
+    requestAnimationFrame(function () {
+      const sz = cardSize();
+      arena.style.setProperty('--fs', sz + 'px');
+      floats = [];
+      items.forEach(function (item, i) {
+        const pos = placeNonOverlap(sz);
+        const sp = randSpeed();
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'float-card';
+        el.style.width = sz + 'px';
+        el.style.height = sz + 'px';
+        el.style.left = pos.x + 'px';
+        el.style.top = pos.y + 'px';
+        el.setAttribute('aria-label', item.lab);
+        const badge = LABELS[i % LABELS.length];
+        el.innerHTML = '<span class="badge">' + badge + '</span>' +
+          (item.img ? '<img src="' + item.img + '" alt="">' : '<span style="font-size:2.5rem">' + item.emoji + '</span>') +
+          '<span class="lab">' + item.lab + '</span>';
+        const f = {
+          el: el,
+          item: item,
+          x: pos.x,
+          y: pos.y,
+          vx: sp.vx,
+          vy: sp.vy,
+          sz: sz,
+          dead: false,
+          nudge: 0.6 + Math.random() * 1.4
+        };
+        el.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          onFloatTap(f);
+        }, { passive: false });
+        arena.appendChild(el);
+        floats.push(f);
+      });
+      arenaRunning = true;
+      lastTs = 0;
+      raf = requestAnimationFrame(tickArena);
     });
   }
 
-  function onPick(idx, exactTarget) {
-    if (S.locked) return;
-    const o = S.opts[idx];
-    const nodes = $('optGrid').querySelectorAll('.opt');
+  function tickArena(ts) {
+    if (!arenaRunning) return;
+    if (!lastTs) lastTs = ts;
+    let dt = (ts - lastTs) / 1000;
+    if (dt > 0.05) dt = 0.05;
+    lastTs = ts;
+    const arena = $('arena');
+    if (!arena) return;
+    const W = arena.clientWidth;
+    const H = arena.clientHeight;
+    const pad = 4;
+
+    floats.forEach(function (f) {
+      if (f.dead) return;
+      // irregular wander: slight random acceleration
+      if (!REDUCE) {
+        f.vx += (Math.random() - 0.5) * 40 * dt * f.nudge;
+        f.vy += (Math.random() - 0.5) * 40 * dt * f.nudge;
+        const sp = Math.hypot(f.vx, f.vy) || 1;
+        const maxS = speedRange()[1] * 1.15;
+        const minS = speedRange()[0] * 0.55;
+        if (sp > maxS) { f.vx = f.vx / sp * maxS; f.vy = f.vy / sp * maxS; }
+        if (sp < minS) { f.vx = f.vx / sp * minS; f.vy = f.vy / sp * minS; }
+      }
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      if (f.x < pad) { f.x = pad; f.vx = Math.abs(f.vx) * (0.85 + Math.random() * 0.3); }
+      if (f.y < pad) { f.y = pad; f.vy = Math.abs(f.vy) * (0.85 + Math.random() * 0.3); }
+      if (f.x + f.sz > W - pad) { f.x = W - pad - f.sz; f.vx = -Math.abs(f.vx) * (0.85 + Math.random() * 0.3); }
+      if (f.y + f.sz > H - pad) { f.y = H - pad - f.sz; f.vy = -Math.abs(f.vy) * (0.85 + Math.random() * 0.3); }
+      f.el.style.left = f.x + 'px';
+      f.el.style.top = f.y + 'px';
+    });
+
+    // soft separation
+    for (let i = 0; i < floats.length; i++) {
+      for (let j = i + 1; j < floats.length; j++) {
+        const a = floats[i];
+        const b = floats[j];
+        if (a.dead || b.dead) continue;
+        const dx = (b.x + b.sz / 2) - (a.x + a.sz / 2);
+        const dy = (b.y + b.sz / 2) - (a.y + a.sz / 2);
+        const dist = Math.hypot(dx, dy) || 1;
+        const minD = a.sz * 0.92;
+        if (dist < minD) {
+          const push = (minD - dist) * 0.5;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          a.x -= nx * push * 0.5;
+          a.y -= ny * push * 0.5;
+          b.x += nx * push * 0.5;
+          b.y += ny * push * 0.5;
+          // bounce velocities a bit
+          const tvx = a.vx; a.vx = b.vx * 0.7 + a.vx * 0.3; b.vx = tvx * 0.7 + b.vx * 0.3;
+          const tvy = a.vy; a.vy = b.vy * 0.7 + a.vy * 0.3; b.vy = tvy * 0.7 + b.vy * 0.3;
+        }
+      }
+    }
+
+    raf = requestAnimationFrame(tickArena);
+  }
+
+  function onFloatTap(f) {
+    if (S.locked || f.dead || !arenaRunning) return;
     let ok = false;
-    if (exactTarget) ok = o.id === S.target.id;
-    else ok = isGoodId(o.id);
+    if (S.mode === 'find') ok = f.item.id === S.target.id;
+    else ok = isGoodId(f.item.id);
 
     if (ok) {
       S.locked = true;
       S.correct += 1;
-      nodes[idx].classList.add('correct', 'flash-ok');
-      nodes.forEach(function (n) { n.classList.add('disabled'); });
+      f.dead = true;
+      f.el.classList.add('ok-hit', 'pop-out');
       sfxOk();
       speak('做得好');
       updateHud();
-      setTimeout(nextRound, 900);
+      // freeze others briefly
+      setTimeout(function () {
+        nextRound();
+      }, 700);
     } else {
       S.wrong += 1;
-      nodes[idx].classList.add('wrong', 'flash-bad');
+      f.el.classList.add('bad-hit');
       sfxBad();
       speak('再試一次');
       updateHud();
-      setTimeout(function () {
-        nodes[idx].classList.remove('wrong', 'flash-bad');
-      }, 700);
-      // 搵：答錯可重試同一題；拾：錯一次仍可再點其他
+      // bounce away
+      f.vx = -f.vx * 1.2 + (Math.random() - 0.5) * 40;
+      f.vy = -f.vy * 1.2 + (Math.random() - 0.5) * 40;
+      setTimeout(function () { f.el.classList.remove('bad-hit'); }, 400);
     }
+  }
+
+  function buildFind() {
+    const target = GOOD[Math.floor(Math.random() * GOOD.length)];
+    S.target = target;
+    const n = floatCount();
+    const distractors = pickN(GOOD, n - 1, target.id);
+    // ensure unique
+    const items = shuffle([target].concat(distractors));
+    S.sayText = '請點' + target.say;
+    setHero('promptEmo', target, target.emoji);
+    $('promptQ').textContent = '請點「' + target.lab + '」';
+    $('promptSub').textContent = '圖喺大屏幕飄嚟飄去 · 用手指點中';
+    spawnFloats(items);
+    if (S.autoTTS) setTimeout(function () { speak(S.sayText); }, 400);
+  }
+
+  function buildPick() {
+    const n = floatCount();
+    const badN = S.level === 1 ? 2 : S.level === 2 ? 3 : 3;
+    const goodN = Math.max(2, n - badN);
+    const goods = shuffle(GOOD).slice(0, goodN);
+    const bads = shuffle(BAD).slice(0, Math.min(badN, BAD.length));
+    let items = goods.concat(bads);
+    while (items.length < n) items = items.concat(pickN(GOOD, 1, items[0] && items[0].id));
+    items = shuffle(items.slice(0, n));
+    S.target = { kind: 'any-good' };
+    S.sayText = '請點開心同祝福嘅圖案';
+    setHero('promptEmo', null, '✨');
+    $('promptQ').textContent = '請點祝福／開心';
+    $('promptSub').textContent = '正面同唔開心一齊飄 · 只點正面';
+    spawnFloats(items);
+    if (S.autoTTS) setTimeout(function () { speak(S.sayText); }, 400);
   }
 
   /* ---- act mode ---- */
@@ -634,6 +828,7 @@ button{font-family:inherit;touch-action:manipulation}
   }
 
   function finishMode() {
+    stopArena();
     if (S.mode) S.completed[S.mode] = true;
     const t = tierFromWrong(S.wrong);
     const modeName = S.mode === 'find' ? '搵 · 吉祥物' : S.mode === 'pick' ? '拾 · 福氣' : '行 · 祝福行動';
@@ -727,6 +922,19 @@ button{font-family:inherit;touch-action:manipulation}
     if (!S.sound && window.speechSynthesis) speechSynthesis.cancel();
     else sfxTap();
   };
+
+
+  window.addEventListener('resize', function () {
+    if (!arenaRunning || !floats.length) return;
+    const arena = $('arena');
+    if (!arena) return;
+    const W = arena.clientWidth, H = arena.clientHeight;
+    floats.forEach(function (f) {
+      if (f.dead) return;
+      f.x = Math.min(f.x, Math.max(0, W - f.sz));
+      f.y = Math.min(f.y, Math.max(0, H - f.sz));
+    });
+  });
 
   // unlock audio on first pointer
   document.addEventListener('pointerdown', function once() {
