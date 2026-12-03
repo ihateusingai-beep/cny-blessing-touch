@@ -87,7 +87,10 @@ button{font-family:inherit;touch-action:manipulation}
 .opt .badge{position:absolute;top:10px;left:10px;width:48px;height:48px;border-radius:50%;background:#c62828;color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;box-shadow:0 3px 0 #8e0000}
 .opt .emo{font-size:clamp(2.6rem,7vw,3.6rem);line-height:1;margin-top:8px}
-.opt .lab{font-size:clamp(1.2rem,3vw,1.55rem)}
+.opt .pic{width:min(140px,28vw);height:min(140px,28vw);object-fit:cover;border-radius:16px;border:3px solid #ffcdd2;background:#fff;margin-top:6px;pointer-events:none}
+.opt .lab{font-size:clamp(1.15rem,2.8vw,1.45rem)}
+.prompt-box .pic{width:min(200px,42vw);height:min(200px,42vw);object-fit:cover;border-radius:18px;border:4px solid #ef9a9a;background:#fff;display:block;margin:0 auto}
+.act-card .pic{width:min(240px,50vw);height:min(240px,50vw);object-fit:cover;border-radius:20px;border:4px solid #FFB74D;background:#fff;display:block;margin:0 auto 8px}
 .opt.correct{border-color:#43A047;background:#E8F5E9}
 .opt.correct .badge{background:#43A047;box-shadow:0 3px 0 #2E7D32}
 .opt.wrong{border-color:#E53935;background:#FFEBEE;opacity:.9}
@@ -281,7 +284,7 @@ button{font-family:inherit;touch-action:manipulation}
 
   <div class="footer">
     將軍澳培智學校 · © <span id="yr"></span> 電腦科<br>
-    <span class="mk">BUILD:cny-blessing-touch-v1.0</span>
+    <span class="mk">BUILD:cny-blessing-touch-v1.1-ghibli</span>
   </div>
 </div>
 <div id="cert-print-root" aria-hidden="true"></div>
@@ -301,37 +304,33 @@ button{font-family:inherit;touch-action:manipulation}
     { id: 'g', emoji: '🧒', name: '同學' }
   ];
 
+  const CARD = 'assets/cards/';
   const GOOD = [
-    { id: 'fu', emoji: '🧧', lab: '福', say: '福' },
-    { id: 'shou', emoji: '寿', lab: '壽', say: '壽', big: '壽' },
-    { id: 'ji', emoji: '吉', lab: '吉', say: '吉', big: '吉' },
-    { id: 'le', emoji: '乐', lab: '樂', say: '樂', big: '樂' },
-    { id: 'peach', emoji: '🍑', lab: '壽桃', say: '壽桃' },
-    { id: 'fish', emoji: '🐟', lab: '金魚', say: '金魚' },
-    { id: 'lantern', emoji: '🏮', lab: '燈籠', say: '燈籠' },
-    { id: 'ingot', emoji: '🪙', lab: '元寶', say: '元寶' },
-    { id: 'spring', emoji: '🎀', lab: '春聯', say: '春聯' },
-    { id: 'fire', emoji: '🧨', lab: '炮仗', say: '炮仗' }
+    { id: 'fu', emoji: '🧧', lab: '福', say: '福', img: CARD + 'fu.jpg' },
+    { id: 'shou', emoji: '壽', lab: '壽', say: '壽', img: CARD + 'shou.jpg' },
+    { id: 'ji', emoji: '吉', lab: '吉', say: '吉', img: CARD + 'ji.jpg' },
+    { id: 'le', emoji: '樂', lab: '樂', say: '樂', img: CARD + 'le.jpg' },
+    { id: 'peach', emoji: '🍑', lab: '壽桃', say: '壽桃', img: CARD + 'peach.jpg' },
+    { id: 'fish', emoji: '🐟', lab: '金魚', say: '金魚', img: CARD + 'fish.jpg' },
+    { id: 'lantern', emoji: '🏮', lab: '燈籠', say: '燈籠', img: CARD + 'lantern.jpg' },
+    { id: 'ingot', emoji: '🪙', lab: '元寶', say: '元寶', img: CARD + 'ingot.jpg' },
+    { id: 'spring', emoji: '🎀', lab: '春', say: '春', img: CARD + 'spring.jpg' },
+    { id: 'fire', emoji: '🧨', lab: '炮仗', say: '炮仗', img: CARD + 'fire.jpg' }
   ];
 
-  // Fix 壽/吉/樂 display as big Chinese in emoji slot when needed
-  GOOD.forEach(function (g) {
-    if (g.big) g.emoji = g.big;
-  });
-
   const BAD = [
-    { id: 'trash', emoji: '🗑️', lab: '垃圾', say: '垃圾' },
-    { id: 'cry', emoji: '😢', lab: '哭臉', say: '哭臉' },
-    { id: 'angry', emoji: '😠', lab: '生氣', say: '生氣' }
+    { id: 'trash', emoji: '🗑️', lab: '垃圾', say: '垃圾', img: CARD + 'trash.jpg' },
+    { id: 'cry', emoji: '😢', lab: '哭臉', say: '哭臉', img: CARD + 'cry.jpg' },
+    { id: 'angry', emoji: '😠', lab: '生氣', say: '生氣', img: CARD + 'angry.jpg' }
   ];
 
   const ACTIONS = [
-    { id: 'thanks', emoji: '🙏', lab: '說謝謝', say: '說謝謝', tip: '可以講「多謝」· 鞠躬 · 或者指多謝圖' },
-    { id: 'help', emoji: '🤝', lab: '幫助朋友', say: '幫助朋友', tip: '模擬扶同學 · 遞嘢 · 指「幫忙」' },
-    { id: 'tidy', emoji: '🧹', lab: '收拾用品', say: '收拾用品', tip: '執書 · 執筆 · 指「收拾」' },
-    { id: 'hello', emoji: '👋', lab: '主動問好', say: '主動問好', tip: '揮手 · 講「早晨／你好」· 指問好圖' },
-    { id: 'queue', emoji: '🧍', lab: '排隊輪候', say: '排隊輪候', tip: '企好一條線 · 等輪到自己' },
-    { id: 'share', emoji: '🎁', lab: '分享祝福', say: '分享祝福', tip: '對同學揮手送福 · 講「新年快樂」或手勢' }
+    { id: 'thanks', emoji: '🙏', lab: '多謝', say: '多謝', tip: '可以講「多謝」· 鞠躬 · 或者指多謝圖', img: CARD + 'thanks.jpg' },
+    { id: 'help', emoji: '🤝', lab: '幫忙', say: '幫忙', tip: '模擬扶同學 · 遞嘢 · 指「幫忙」', img: CARD + 'help.jpg' },
+    { id: 'tidy', emoji: '🧹', lab: '收拾', say: '收拾', tip: '執書 · 執筆 · 指「收拾」', img: CARD + 'tidy.jpg' },
+    { id: 'hello', emoji: '👋', lab: '問好', say: '問好', tip: '揮手 · 講「早晨／你好」· 指問好圖', img: CARD + 'hello.jpg' },
+    { id: 'queue', emoji: '🧍', lab: '排隊', say: '排隊', tip: '企好一條線 · 等輪到自己', img: CARD + 'queue.jpg' },
+    { id: 'share', emoji: '🎁', lab: '送福', say: '送福', tip: '對同學揮手送福 · 講「新年快樂」或手勢', img: CARD + 'share.jpg' }
   ];
 
   const ROUNDS = 5;
@@ -492,6 +491,16 @@ button{font-family:inherit;touch-action:manipulation}
     updateHud();
   }
 
+  function setHero(elId, item, fallbackEmoji) {
+    const el = $(elId);
+    if (!el) return;
+    if (item && item.img) {
+      el.innerHTML = '<img class="pic" src="' + item.img + '" alt="' + (item.lab || '') + '">';
+    } else {
+      el.textContent = (item && item.emoji) || fallbackEmoji || '✨';
+    }
+  }
+
   function buildFind() {
     const target = GOOD[Math.floor(Math.random() * GOOD.length)];
     S.target = target;
@@ -500,7 +509,7 @@ button{font-family:inherit;touch-action:manipulation}
     S.opts = shuffle([target].concat(distractors));
     const q = '請點「' + target.lab + '」';
     S.sayText = '請點' + target.say;
-    $('promptEmo').textContent = target.emoji;
+    setHero('promptEmo', target, target.emoji);
     $('promptQ').textContent = q;
     $('promptSub').textContent = '用手指點大圖';
     renderOpts(true);
@@ -525,7 +534,7 @@ button{font-family:inherit;touch-action:manipulation}
     S.target = { kind: 'any-good' };
     S.opts = opts;
     S.sayText = '請點開心同祝福嘅圖案';
-    $('promptEmo').textContent = '✨';
+    setHero('promptEmo', null, '✨');
     $('promptQ').textContent = '請點祝福／開心';
     $('promptSub').textContent = '唔好點垃圾、哭臉、生氣';
     renderOpts(false);
@@ -545,7 +554,10 @@ button{font-family:inherit;touch-action:manipulation}
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'opt';
-      b.innerHTML = '<span class="badge">' + LABELS[i] + '</span><span class="emo">' + o.emoji + '</span><span class="lab">' + o.lab + '</span>';
+      const visual = o.img
+        ? '<img class="pic" src="' + o.img + '" alt="' + o.lab + '">'
+        : '<span class="emo">' + o.emoji + '</span>';
+      b.innerHTML = '<span class="badge">' + LABELS[i] + '</span>' + visual + '<span class="lab">' + o.lab + '</span>';
       b.onclick = function () { onPick(i, exactTarget); };
       grid.appendChild(b);
     });
@@ -595,7 +607,7 @@ button{font-family:inherit;touch-action:manipulation}
     S.sayText = a.say + '。' + a.tip;
     $('actRound').textContent = S.round + ' / ' + ROUNDS;
     $('actOk').textContent = '完成 ' + S.correct;
-    $('actEmo').textContent = a.emoji;
+    setHero('actEmo', a, a.emoji);
     $('actTitle').textContent = a.lab;
     $('actSub').textContent = a.tip;
     if (S.autoTTS) setTimeout(function () { speak(a.say); }, 350);
